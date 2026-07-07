@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Tereza</title>
+    <style>
+        /* ---- RESET GLOBAL E BASE ---- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;    
+            justify-content: flex-start; 
+            align-items: center;
+            background-color: #c3c39e; 
+            font-family: 'Arial', sans-serif;
+            padding: 40px 20px;
+        }
+
+        /* ---- TÍTULO SHADOW-DANCE ---- */
+        .shadow-dance-container {
+            margin-bottom: 50px; 
+            text-align: center;
+        }
+
+        .shadow-dance-text {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 5px 5px 0 #ff005e, 10px 10px 0 #00d4ff;
+            animation: shadow-dance 2s infinite;
+            margin: 0;
+        }
+
+        @keyframes shadow-dance {
+            0%, 100% {
+                text-shadow: 5px 5px 0 #ff005e, 10px 10px 0 #00d4ff;
+            }
+            50% {
+                text-shadow: -5px -5px 0 #00d4ff, -10px -10px 0 #ff005e;
+            }
+        }
+
+        /* ---- NOVA GALERIA COM EFEITO SPLIT ---- */
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px; /* Aumentado para os quadrantes não esbarrarem na foto ao lado ao abrir */
+            max-width: 1200px;
+            width: 100%;
+            margin-bottom: 60px; 
+        }
+
+        .split-image-container {
+            position: relative;
+            width: 300px;
+            height: 200px; /* Ajustado para a proporção original das suas fotos (300x200) */
+        }
+
+        .quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background-size: 300px 200px; /* Mantém o tamanho total da imagem de fundo */
+            transition: transform 0.3s ease;
+        }
+
+        /* ---- MAPEAMENTO DOS QUADRANTES ---- */
+        .quadrant-1 {
+            top: 0;
+            left: 0;
+            background-position: top left;
+        }
+
+        .quadrant-2 {
+            top: 0;
+            right: 0;
+            background-position: top right;
+        }
+
+        .quadrant-3 {
+            bottom: 0;
+            left: 0;
+            background-position: bottom left;
+        }
+
+        .quadrant-4 {
+            bottom: 0;
+            right: 0;
+            background-position: bottom right;
+        }
+
+        /* ---- ANIMAÇÃO AO PASSAR O MOUSE ---- */
+        .split-image-container:hover .quadrant-1 {
+            transform: translate(-10px, -10px);
+        }
+
+        .split-image-container:hover .quadrant-2 {
+            transform: translate(10px, -10px);
+        }
+
+        .split-image-container:hover .quadrant-3 {
+            transform: translate(-10px, 10px);
+        }
+
+        .split-image-container:hover .quadrant-4 {
+            transform: translate(10px, 10px);
+        }
+
+        /* ---- LINKS DAS SUAS IMAGENS ESPECÍFICAS ---- */
+        .foto-1 .quadrant { background-image: url("./img/foto1.jpg"); }
+        .foto-2 .quadrant { background-image: url("./img/foto2.jpg"); }
+        .foto-3 .quadrant { background-image: url("./img/foto3.jpg"); }
+
+    </style>
+</head>
+<body>
+
+    <div class="shadow-dance-container">
+        <h1 class="shadow-dance-text">Bem vindo aos nossos projetos</h1>
+    </div>
+
+    <div class="galeria">
+        
+        <div class="split-image-container foto-1">
+            <div class="quadrant quadrant-1"></div>
+            <div class="quadrant quadrant-2"></div>
+            <div class="quadrant quadrant-3"></div>
+            <div class="quadrant quadrant-4"></div>
+        </div>
+
+        <div class="split-image-container foto-2">
+            <div class="quadrant quadrant-1"></div>
+            <div class="quadrant quadrant-2"></div>
+            <div class="quadrant quadrant-3"></div>
+            <div class="quadrant quadrant-4"></div>
+        </div>
+
+        <div class="split-image-container foto-3">
+            <div class="quadrant quadrant-1"></div>
+            <div class="quadrant quadrant-2"></div>
+            <div class="quadrant quadrant-3"></div>
+            <div class="quadrant quadrant-4"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
